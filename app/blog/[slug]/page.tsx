@@ -154,21 +154,20 @@ export default async function BlogPostPage({
       </p>
 
       {post.toc.length > 0 && (
-        <nav
-          {...trackSection('post_toc')}
-          aria-label={t.contents}
-          className='mt-8 border-2 border-ink bg-surface/50 p-4'
-        >
-          <p className='font-display font-bold text-fg'>{t.contents}</p>
-          <ul className='mt-2 space-y-1 text-sm'>
-            {post.toc.map((h) => (
-              <li key={h.slug} className={h.depth === 3 ? 'ml-4' : ''}>
-                <a href={`#${h.slug}`} className='text-accent hover:underline'>
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ul>
+        // Collapsed so the opening paragraph makes the first screen on phones.
+        <nav {...trackSection('post_toc')} aria-label={t.contents} className='mt-8'>
+          <details className='border-2 border-ink bg-surface/50 p-4'>
+            <summary className='cursor-pointer font-display font-bold text-fg'>{t.contents}</summary>
+            <ul className='mt-2 space-y-1 text-sm'>
+              {post.toc.map((h) => (
+                <li key={h.slug} className={h.depth === 3 ? 'ml-4' : ''}>
+                  <a href={`#${h.slug}`} className='text-accent hover:underline'>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
       )}
 

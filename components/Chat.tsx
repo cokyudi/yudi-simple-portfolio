@@ -51,8 +51,10 @@ export default function Chat() {
             speaking rather than an ornament sitting beside a button. The face
             stays put when the panel opens - only the wording changes - so the
             toggle never turns into a different-looking control, and toggleRef
-            stays mounted for focus return on close. */}
-        <span className='relative border-2 border-ink bg-accent px-3 py-1.5 font-display text-sm font-bold text-on-accent shadow-retro-sm'>
+            stays mounted for focus return on close. Phones get the face alone,
+            smaller, so it doesn't sit over the text being read; aria-label
+            still names the button. */}
+        <span className='relative hidden sm:block border-2 border-ink bg-accent px-3 py-1.5 font-display text-sm font-bold text-on-accent shadow-retro-sm'>
           {open ? t.close : t.open}
           <span
             aria-hidden
@@ -61,7 +63,7 @@ export default function Chat() {
         </span>
         <span
           aria-hidden
-          className='chat-avatar mt-1 h-24 w-24'
+          className='chat-avatar mt-1 h-14 w-14 sm:h-24 sm:w-24'
         />
       </button>
     </>

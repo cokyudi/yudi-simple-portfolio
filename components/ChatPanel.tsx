@@ -38,8 +38,11 @@ export default function ChatPanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Matches the `h-[28rem]` / `bottom-40` fallback below (clears the 96px avatar + bubble).
-  useKeyboardInset(panelRef, { maxHeight: 448, gap: 160 });
+  // Matches the `h-[28rem]` / `bottom-24 sm:bottom-40` fallback below: clears
+  // the 56px face on phones, the 96px avatar + bubble from `sm` up. Mounted
+  // only while open, so this never runs on the server.
+  const gap = window.matchMedia('(min-width: 640px)').matches ? 160 : 96;
+  useKeyboardInset(panelRef, { maxHeight: 448, gap });
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -66,7 +69,7 @@ export default function ChatPanel({
       role='dialog'
       {...trackSection('chat')}
       aria-label={t.title}
-      className='fixed bottom-40 right-4 z-40 flex h-[28rem] w-[min(22rem,calc(100vw-2rem))] flex-col border-2 border-ink bg-paper shadow-retro'
+      className='fixed bottom-24 sm:bottom-40 right-4 z-40 flex h-[28rem] w-[min(22rem,calc(100vw-2rem))] flex-col border-2 border-ink bg-paper shadow-retro'
     >
       <div className='flex items-center justify-between border-b-2 border-ink bg-surface px-4 py-3'>
         <span className='font-display font-bold text-fg'>{t.title}</span>
